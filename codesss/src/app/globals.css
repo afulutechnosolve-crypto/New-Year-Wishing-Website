@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  /* Inks pulled from the attached poster: midnight forest, cream stock, gold foil */
+  --color-ink: #06120e;
+  --color-ink2: #0b211a;
+  --color-ink3: #123026;
+  --color-cream: #f4ebdc;
+  --color-cream2: #e7d8be;
+  --color-gold: #c79a3c;
+  --color-goldlt: #efd79a;
+  --color-forest: #14503b;
+  --color-forestlt: #1f6b4f;
+  --color-sage: #8fa097;
+  --color-cardblue: #2e5be6;
+  --color-cardblue2: #7c9bfb;
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-ml: "Noto Sans Malayalam", "Manjari", "Noto Sans", sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  font-synthesis-weight: none;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+/* ---- typography helpers ---- */
+.label {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+.ml {
+  font-family: var(--font-ml);
+  line-height: 1.7;
+}
+.display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+/* ---- surfaces ---- */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grainDrift 7s steps(6) infinite;
+}
+@keyframes grainDrift {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-3%, 2%);
+  }
+  40% {
+    transform: translate(2%, -3%);
+  }
+  60% {
+    transform: translate(-2%, -2%);
+  }
+  80% {
+    transform: translate(3%, 1%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+.hairline {
+  border-color: color-mix(in srgb, var(--color-gold) 32%, transparent);
+}
+
+.ticket-notch {
+  -webkit-mask-image: radial-gradient(circle at 0 50%, transparent 14px, black 15px),
+    radial-gradient(circle at 100% 50%, transparent 14px, black 15px);
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(circle at 0 50%, transparent 14px, black 15px),
+    radial-gradient(circle at 100% 50%, transparent 14px, black 15px);
+  mask-composite: intersect;
+}
+
+input::placeholder {
+  color: color-mix(in srgb, var(--color-sage) 70%, transparent);
+}
+
+/* thin gold scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-gold) 50%, transparent) transparent;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+.twinkle {
+  animation: twinkle 3.4s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(220%);
+  }
+}
+.sweep {
+  animation: sweep 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain::after,
+  .twinkle,
+  .sweep {
+    animation: none !important;
+  }
+}
